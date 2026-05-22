@@ -1,3 +1,4 @@
+import { Globe, FileText } from 'lucide-react';
 import { QRType, QRConfiguration } from '../../types';
 import { WebsiteForm } from './WebsiteForm';
 import { WiFiForm } from './WiFiForm';
@@ -49,6 +50,40 @@ export const FormRouter = ({ type, config, onChange }: FormRouterProps) => {
     case 'business':
       return <BusinessForm config={config} onChange={onChange} />;
     case 'menu':
+      if (config.menuMode === 'pdf') {
+        return (
+          <div className="space-y-3">
+            <div className="bg-white rounded-2xl px-5 py-3.5 shadow-sm flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-cyan-100 flex items-center justify-center shrink-0">
+                <FileText size={16} className="text-cyan-600" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-gray-900">PDF Menu</p>
+                <p className="text-xs text-gray-400">Menu type selected</p>
+              </div>
+              <button onClick={() => onChange({ ...config, menuMode: undefined })} className="text-xs text-blue-500 hover:text-blue-700 font-semibold transition">Change</button>
+            </div>
+            <FileForm config={config} onChange={onChange} type="pdf" />
+          </div>
+        );
+      }
+      if (config.menuMode === 'link') {
+        return (
+          <div className="space-y-3">
+            <div className="bg-white rounded-2xl px-5 py-3.5 shadow-sm flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center shrink-0">
+                <Globe size={16} className="text-purple-600" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-gray-900">Link Menu</p>
+                <p className="text-xs text-gray-400">Menu type selected</p>
+              </div>
+              <button onClick={() => onChange({ ...config, menuMode: undefined })} className="text-xs text-blue-500 hover:text-blue-700 font-semibold transition">Change</button>
+            </div>
+            <WebsiteForm config={config} onChange={onChange} />
+          </div>
+        );
+      }
       return <MenuForm config={config} onChange={onChange} />;
     case 'images':
       return <ImagesForm config={config} onChange={onChange} />;

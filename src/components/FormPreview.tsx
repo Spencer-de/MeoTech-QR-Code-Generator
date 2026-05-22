@@ -7,7 +7,7 @@ interface FormPreviewProps {
   colors: { foreground: string; background: string };
 }
 
-const WELCOME_TYPES = new Set(['apps', 'coupon', 'pdf', 'images', 'links', 'mp3', 'video', 'facebook', 'instagram', 'social', 'vcard']);
+const WELCOME_TYPES = new Set(['apps', 'coupon', 'pdf', 'images', 'links', 'mp3', 'video', 'facebook', 'instagram', 'social', 'vcard', 'menu']);
 
 export const FormPreview = ({ type, config, colors }: FormPreviewProps) => {
   const hasData = Object.values(config).some(v => v && (typeof v !== 'object' || (Array.isArray(v) && v.length > 0)));
@@ -38,6 +38,8 @@ export const FormPreview = ({ type, config, colors }: FormPreviewProps) => {
       case 'coupon':
         return <CouponPreview config={config} />;
       case 'menu':
+        if (config.menuMode === 'pdf') return <FilePreview config={config} type="pdf" />;
+        if (config.menuMode === 'link') return <WebsitePreview config={config} />;
         return <MenuPreview config={config} />;
       case 'links':
         return <LinksPreview config={config} />;
